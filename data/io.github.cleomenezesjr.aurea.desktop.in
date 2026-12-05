@@ -8,4 +8,4 @@ Terminal=false
 Type=Application
 Categories=GNOME;GTK;Development;
 StartupNotify=true
-MimeType=application/xml;text/xml;
+MimeType=application/x-freedesktop-appstream-component;application/xml;text/xml;

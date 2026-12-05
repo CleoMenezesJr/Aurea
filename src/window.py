@@ -32,6 +32,12 @@ from PIL import Image
 logger = logging.getLogger(__name__)
 
 
+ACCEPTED_MEDIA_TYPES: list[str] = [
+    "application/x-freedesktop-appstream-component",
+    "application/xml",
+]
+
+
 class UnsupportedFileError(Exception):
     """Raised when an unsupported file is provided."""
 
@@ -104,9 +110,9 @@ class AureaWindow(Adw.ApplicationWindow):
                 "standard::content-type", 0, None
             ).get_content_type()
 
-            if content_type != "application/xml":
+            if content_type not in ACCEPTED_MEDIA_TYPES:
                 raise UnsupportedFileError(
-                    "Unsupported file type. Must be application/xml"
+                    f"Unsupported file type {content_type}"
                 )
 
             info = file.query_info("standard::name", 0, None)
@@ -130,7 +136,7 @@ class AureaWindow(Adw.ApplicationWindow):
     @Gtk.Template.Callback()
     def open_file_dialog(self, action: Gtk.Button) -> None:
         filter: Gtk.FileFilter = Gtk.FileFilter()
-        filter.add_mime_type("application/xml")
+        filter.add_mime_types(ACCEPTED_MEDIA_TYPES)
         dialog = Gtk.FileDialog(default_filter=filter)
         dialog.open(self, None, self.on_file_selected)
 
@@ -161,9 +167,9 @@ class AureaWindow(Adw.ApplicationWindow):
                 "standard::content-type", 0, None
             ).get_content_type()
 
-            if content_type != "application/xml":
+            if content_type not in ACCEPTED_MEDIA_TYPES:
                 raise UnsupportedFileError(
-                    "Unsupported file type. Must be application/xml"
+                    f"Unsupported file type {content_type}"
                 )
 
             contents: tuple = file.load_contents_finish(result)
